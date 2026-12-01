@@ -40,7 +40,7 @@ pub fn save(s: &Store) {
 }
 
 /// Allowed values, same lists as the prefs (anything else is dropped).
-const MAX_SIZES: &[&str] = &["1280", "1920", "2560", "0"];
+const MAX_SIZES: &[&str] = &["1280", "1920", "2560", "3840", "0"];
 const FPS: &[&str] = &["30", "60", "90", "120", "144"];
 const BITRATES: &[&str] = &["4", "8", "16", "24", "40"];
 const CODECS: &[&str] = &["auto", "h264", "h265"];
