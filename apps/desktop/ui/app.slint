@@ -56,7 +56,7 @@ export struct Prefs {
     dots: bool,             // animated dot background
     platform: string,       // "" | apple | android (first screen)
     remember-platform: bool,
-    android-max-size: string, // 1280 | 1920 | 2560 | 0 (native), longest side
+    android-max-size: string, // 1280 | 1920 | 2560 | 3840 (4K upscale) | 0 (native), longest side
     android-fps: string,      // 30 | 60 | 90 | 120 | 144 (cap)
     android-bitrate: string,  // Mbps: 4 | 8 | 16 | 24 | 40
     android-codec: string,    // auto | h264 | h265
@@ -396,7 +396,7 @@ component Placeholder inherits Rectangle {
     // Connection mode ("apple" | "usbdirect" | "") and link ("wired" | "wireless"),
     // switchable right here like in Settings > Connection & driver.
     in property <string> mode;
-    in property <string> link: "wired";
+    in property <string> link: "wireless";
     // Connected and saved devices; a click picks the one Start uses.
     in property <[AppleDev]> devices;
     // AirPlay receiver on (ZenLink Studio Wi-Fi): waiting for the device.
@@ -950,7 +950,7 @@ component CloseDialog inherits Rectangle {
 component ModeChooser inherits Rectangle {
     in property <bool> cancelable;
     in property <string> active;     // mode in use now ("" = none yet)
-    in property <string> link: "wired";
+    in property <string> link: "wireless";
     in property <bool> remember: true;
     in-out property <Prefs> prefs;
     callback prefs-changed(Prefs);
@@ -1443,8 +1443,8 @@ component AndroidVideoCard inherits Card {
     }
     Row { label: I18n.t("Resolution"); hint: I18n.t("Longest side."); }
     Seg {
-        options: ["1280", "1920", "2560", "0"];
-        labels: ["720p", "1080p", "1440p", "Native"];
+        options: ["1280", "1920", "2560", "3840", "0"];
+        labels: ["720p", "1080p", "1440p", "4K upscale", "Native"];
         value: prefs.android-max-size;
         changed(v) => { root.prefs.android-max-size = v; root.changed(root.prefs); }
     }
@@ -2126,7 +2126,7 @@ component SettingsPanel inherits Glass {
     in property <string> driver-text;
     in property <string> connection;
     // Cable or Wi-Fi, for both Apple Driver and ZenLink Studio.
-    in property <string> link: "wired";
+    in property <string> link: "wireless";
     in property <string> mode;
     in property <string> screen: "apple";
     // Driver changes that fit the device (each asks for confirmation).
@@ -2820,7 +2820,7 @@ export component AppWindow inherits Window {
     in-out property <bool> chooser-open: false;
     in property <bool> chooser-cancelable: false;
     in property <string> mode-active;
-    in property <string> mode-link: "wired";
+    in property <string> mode-link: "wireless";
     in property <bool> mode-remember: true;
     callback choose-mode(string, string, bool);
     callback set-link(string);

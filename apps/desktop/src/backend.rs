@@ -83,7 +83,7 @@ fn with<R>(f: impl FnOnce(&mut State) -> R) -> R {
             .get("appleLink")
             .and_then(Value::as_str)
             .filter(|l| LINKS.contains(l))
-            .unwrap_or("wired");
+            .unwrap_or("wireless");
         State {
             // A remembered mode applies straight away; otherwise wait for a choice.
             conn: Conn {
@@ -462,7 +462,7 @@ mod tests {
                 pending: None,
                 saved: None,
                 remember: false,
-                link: "wired".into(),
+                link: "wireless".into(),
             },
             error: None,
             drivers: json!({ "libusb0": { "available": available } }),

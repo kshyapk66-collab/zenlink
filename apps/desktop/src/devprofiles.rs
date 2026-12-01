@@ -40,7 +40,7 @@ pub fn save(s: &Store) {
 }
 
 /// Allowed values, same lists as the prefs (anything else is dropped).
-const MAX_SIZES: &[&str] = &["1280", "1920", "2560", "0"];
+const MAX_SIZES: &[&str] = &["1280", "1920", "2560", "3840", "0"];
 const FPS: &[&str] = &["30", "60", "90", "120", "144"];
 const BITRATES: &[&str] = &["4", "8", "16", "24", "40"];
 const CODECS: &[&str] = &["auto", "h264", "h265"];
@@ -217,7 +217,7 @@ mod tests {
     #[test]
     fn picking_a_profile_fills_its_values_and_editing_one_makes_custom() {
         let old = crate::prefs::defaults();
-        assert_eq!(old.android_profile.as_str(), "balanced");
+        assert_eq!(old.android_profile.as_str(), "low-latency");
         let mut new = old.clone();
         new.android_profile = "high-quality".into();
         normalize(&old, &mut new);
