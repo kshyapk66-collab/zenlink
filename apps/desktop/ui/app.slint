@@ -396,7 +396,7 @@ component Placeholder inherits Rectangle {
     // Connection mode ("apple" | "usbdirect" | "") and link ("wired" | "wireless"),
     // switchable right here like in Settings > Connection & driver.
     in property <string> mode;
-    in property <string> link: "wired";
+    in property <string> link: "wireless";
     // Connected and saved devices; a click picks the one Start uses.
     in property <[AppleDev]> devices;
     // AirPlay receiver on (ZenLink Studio Wi-Fi): waiting for the device.
@@ -950,7 +950,7 @@ component CloseDialog inherits Rectangle {
 component ModeChooser inherits Rectangle {
     in property <bool> cancelable;
     in property <string> active;     // mode in use now ("" = none yet)
-    in property <string> link: "wired";
+    in property <string> link: "wireless";
     in property <bool> remember: true;
     in-out property <Prefs> prefs;
     callback prefs-changed(Prefs);
@@ -2126,7 +2126,7 @@ component SettingsPanel inherits Glass {
     in property <string> driver-text;
     in property <string> connection;
     // Cable or Wi-Fi, for both Apple Driver and ZenLink Studio.
-    in property <string> link: "wired";
+    in property <string> link: "wireless";
     in property <string> mode;
     in property <string> screen: "apple";
     // Driver changes that fit the device (each asks for confirmation).
@@ -2820,7 +2820,7 @@ export component AppWindow inherits Window {
     in-out property <bool> chooser-open: false;
     in property <bool> chooser-cancelable: false;
     in property <string> mode-active;
-    in property <string> mode-link: "wired";
+    in property <string> mode-link: "wireless";
     in property <bool> mode-remember: true;
     callback choose-mode(string, string, bool);
     callback set-link(string);
