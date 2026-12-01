@@ -56,7 +56,7 @@ export struct Prefs {
     dots: bool,             // animated dot background
     platform: string,       // "" | apple | android (first screen)
     remember-platform: bool,
-    android-max-size: string, // 1280 | 1920 | 2560 | 0 (native), longest side
+    android-max-size: string, // 1280 | 1920 | 2560 | 3840 (4K upscale) | 0 (native), longest side
     android-fps: string,      // 30 | 60 | 90 | 120 | 144 (cap)
     android-bitrate: string,  // Mbps: 4 | 8 | 16 | 24 | 40
     android-codec: string,    // auto | h264 | h265
@@ -1443,8 +1443,8 @@ component AndroidVideoCard inherits Card {
     }
     Row { label: I18n.t("Resolution"); hint: I18n.t("Longest side."); }
     Seg {
-        options: ["1280", "1920", "2560", "0"];
-        labels: ["720p", "1080p", "1440p", "Native"];
+        options: ["1280", "1920", "2560", "3840", "0"];
+        labels: ["720p", "1080p", "1440p", "4K upscale", "Native"];
         value: prefs.android-max-size;
         changed(v) => { root.prefs.android-max-size = v; root.changed(root.prefs); }
     }
