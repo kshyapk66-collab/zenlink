@@ -217,7 +217,7 @@ mod tests {
     #[test]
     fn picking_a_profile_fills_its_values_and_editing_one_makes_custom() {
         let old = crate::prefs::defaults();
-        assert_eq!(old.android_profile.as_str(), "balanced");
+        assert_eq!(old.android_profile.as_str(), "low-latency");
         let mut new = old.clone();
         new.android_profile = "high-quality".into();
         normalize(&old, &mut new);
