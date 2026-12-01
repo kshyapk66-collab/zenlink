@@ -16,15 +16,16 @@ fn path() -> Option<std::path::PathBuf> {
     Some(dir.join("next-prefs.json"))
 }
 
-/// A language ZenLink has a file for that Windows lists among the user's
-/// languages (or uses as its locale), English otherwise. Only the first-run
-/// default: a language picked in the app is saved and wins.
+/// 4LE mod: English is always the first-run default language,
+/// whatever language Windows lists. (The Windows language list is
+/// no longer consulted here; a language picked in the app is saved and wins.)
 pub fn system_lang() -> String {
     let have: Vec<String> = crate::i18n::languages()
         .into_iter()
         .map(|(c, _)| c)
         .collect();
-    lang_from(&windows_languages(), &have)
+    let _ = lang_from(&windows_languages(), &have);
+    "en".into()
 }
 
 fn lang_from(tags: &[String], have: &[String]) -> String {
@@ -130,7 +131,7 @@ pub fn defaults() -> Prefs {
         crop_t: 0.0,
         crop_r: 0.0,
         crop_b: 0.0,
-        audio_out: "pc".into(),
+        audio_out: "both".into(),
         volume: 100.0,
         lip_sync: true,
         audio_buffer: "low".into(),
@@ -149,11 +150,11 @@ pub fn defaults() -> Prefs {
         dots: true,
         platform: "".into(),
         remember_platform: false,
-        android_max_size: "1920".into(),
+        android_max_size: "3840".into(),
         android_fps: "60".into(),
         android_bitrate: "8".into(),
         android_codec: "auto".into(),
-        android_profile: "balanced".into(),
+        android_profile: "low-latency".into(),
         android_encoder: "".into(),
         update_check: true,
         update_channel: "".into(),
@@ -266,7 +267,7 @@ pub fn from_value(v: &Value) -> Prefs {
     s(
         "androidMaxSize",
         &mut p.android_max_size,
-        &["1280", "1920", "2560", "0"],
+        &["1280", "1920", "2560", "3840", "0"],
     );
     s(
         "androidFps",
